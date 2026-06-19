@@ -26,4 +26,17 @@ public class AttractionController {
     public Attraction addAttraction(@RequestBody Attraction attraction) {
         return service.saveAttraction(attraction);
     }
+
+    @PutMapping("/{id}")
+    public Attraction updateAttraction(@PathVariable Long id,
+                                       @RequestBody Attraction attraction) {
+        attraction.setId(id);
+        return service.saveAttraction(attraction);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteAttraction(@PathVariable Long id) {
+        service.deleteAttraction(id);
+        return "Attraction deleted successfully";
+    }
 }

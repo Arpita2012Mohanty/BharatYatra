@@ -22,4 +22,8 @@ public class AttractionService {
     public Attraction saveAttraction(Attraction attraction) {
         return repository.save(attraction);
     }
+
+    public void deleteAttraction(Long id) {
+        repository.deleteById(id);
+    }
 }
